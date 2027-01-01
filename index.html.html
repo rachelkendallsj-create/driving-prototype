@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Driving Prototype | Steering playground</title>
+<title>Driving Prototype | Practice and teaching</title>
 <style>
 :root{color-scheme:dark;--bg:#0c1721;--panel:#152735;--line:#2b4352;--muted:#a5bac9;--white:#f2f7fa;--mint:#72e2b9;--accent:#23806e;--amber:#ffcc77}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{max-width:1480px;margin:auto;padding:0 16px env(safe-area-inset-bottom)}button,input,select{font:inherit}button,select{color:var(--white);background:#1d3444;border:1px solid #395363;border-radius:10px;min-height:44px;padding:9px 13px;cursor:pointer}button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-weight:650}button:active{filter:brightness(1.2)}button[aria-pressed=true],button.selected{background:#235e51;border-color:#72e2b9;color:#d5ffed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--mint);outline-offset:2px}button:disabled{opacity:.5}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0 12px}.brand{display:flex;gap:11px;align-items:center}.mark{width:36px;height:36px;border-radius:10px;background:#1e6657;color:#b4ffe4;display:grid;place-items:center;font-weight:800;font-size:22px}.brand b{display:block;font-size:16px;letter-spacing:.02em}.brand small{display:block;color:var(--muted);font-size:12px}#settingsBtn{background:transparent;font-size:13px}.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px}.views{display:flex;gap:4px;background:#132431;border:1px solid var(--line);padding:4px;border-radius:12px}.views button{font-size:13px;padding:8px 12px;border:0;min-height:36px;background:transparent}.views button.selected{background:#28695a;color:#d9ffed}.toolset{display:flex;gap:5px;align-items:center;margin-left:auto}.toolset button{min-height:42px;font-size:13px;padding:8px 11px}.stage{position:relative;display:grid;grid-template-columns:1fr;gap:3px;border:1px solid #405462;border-radius:14px;overflow:hidden;background:#233b48;height:clamp(300px,53vh,650px)}.stage.split{grid-template-columns:1fr 1fr}.scene{position:relative;min-width:0;min-height:0;overflow:hidden}.scene[hidden]{display:none}.scene canvas{width:100%;height:100%;display:block;position:absolute;inset:0}.scene-label{position:absolute;top:10px;left:10px;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:650;letter-spacing:.03em;background:#0c1923df;color:#f1f8fa;pointer-events:none}.scene-label.right{left:auto;right:10px}.legend{position:absolute;bottom:8px;left:10px;background:#0c1923d9;padding:5px 8px;border-radius:6px;font-size:10px;color:#e5eff2;pointer-events:none}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px}.feedback{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 12px;background:#142c31;border:1px solid #31554e;border-radius:12px;margin:10px 0}.feedback.warn{background:#32291e;border-color:#80633c}.feedback b{color:var(--mint);font-size:13px}.feedback.warn b{color:var(--amber)}.feedback p{font-size:13px;line-height:1.35;margin:2px 0 0;color:#d3e0e7}.feedback .symbol{width:30px;height:30px;display:grid;place-items:center;background:#265448;border-radius:50%;flex:none;font-size:17px}.feedback.warn .symbol{background:#6a502b}.control-panel{display:grid;grid-template-columns:minmax(160px,1fr) minmax(110px,.7fr) minmax(130px,.8fr);align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}.section-title{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:700;margin-bottom:5px}.steering{display:grid;grid-template-columns:auto minmax(90px,1fr);gap:9px;align-items:center}.wheel-pad{width:118px;height:118px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:50%;outline:none}.wheel-pad:active{cursor:grabbing}.wheel-pad canvas{width:100%;height:100%;display:block}.steer-controls{display:grid;gap:6px}.steer-controls .buttons{display:flex;gap:4px}.steer-controls button{padding:8px;min-height:35px;font-size:12px;flex:1}.steer-controls input{width:100%;height:25px;accent-color:var(--mint)}#steerText{font-size:12px;color:var(--mint);font-weight:650;font-variant-numeric:tabular-nums}.gears{display:flex;gap:5px}.gears button{flex:1;padding:10px 5px;font-size:18px}.gears button span{display:block;font-size:9px;font-weight:550;color:var(--muted)}.gears button.selected span{color:#b9e7dc}.status{display:flex;justify-content:space-between;gap:4px;margin-top:9px;font-size:11px;color:var(--muted)}.status strong{color:var(--white);font-variant-numeric:tabular-nums}.pedals{display:grid;grid-template-columns:1fr 1fr;gap:7px}.pedals button{min-height:78px;padding:8px 4px;font-size:14px;touch-action:none;user-select:none;-webkit-user-select:none}.pedals small{display:block;font-size:10px;font-weight:500;margin-top:4px}.pedals .move{background:#237662;border-color:#459781;color:#fff}.pedals .brake{background:#3b2b35;border-color:#775362}.pedals .move:active,.pedals .move.engaged{background:#41a58e}.note{font-size:11px;line-height:1.5;color:var(--muted);padding:8px 0 12px}.settings{background:#132633;border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.settings[hidden]{display:none}.setting{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:13px}.setting label{font-weight:600}.setting select{min-width:125px}.setting input[type=checkbox]{width:21px;height:21px;accent-color:#58c6a2}.setting small{display:block;color:var(--muted);font-size:11px;width:100%}.setting button{font-size:12px}.sensor-status{height:20px;display:flex;align-items:center;gap:3px}.sensor-status span{height:12px;width:7px;border-radius:2px;background:#324652}.sensor-status span.lit{background:var(--mint)}.sensor-status[hidden]{display:none}.sensor-status.alert span.lit{background:#ffcc77}.sensor-status.danger span.lit{background:#ff7777}.sensor-status label{font-size:10px;margin-left:4px;white-space:nowrap;color:var(--muted)}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:740px){body{padding:0 9px env(safe-area-inset-bottom)}header{padding:9px 0}.brand b{font-size:14px}.brand small{font-size:10px}.stage{height:clamp(270px,46vh,520px)}.stage.split{grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:clamp(400px,65vh,680px)}.views button{padding:7px 10px}.toolset{margin-left:auto}.control-panel{gap:8px;padding:9px;grid-template-columns:minmax(145px,1fr) minmax(92px,.62fr) minmax(92px,.62fr)}.steering{grid-template-columns:1fr;justify-items:center;gap:3px}.wheel-pad{width:83px;height:83px}.steer-controls{width:100%;max-width:160px;gap:2px}.steer-controls button{font-size:11px;min-height:30px;padding:5px}.steer-controls input{height:18px}.gears button{font-size:16px;min-height:40px}.gears button span{font-size:8px}.pedals{grid-template-columns:1fr;gap:4px}.pedals button{min-height:48px;font-size:12px;padding:6px}.pedals small{margin-top:1px;font-size:9px}.status{font-size:10px;flex-wrap:wrap}.settings{grid-template-columns:1fr}.feedback{margin:7px 0;padding:7px 9px}.feedback p{font-size:12px}.legend{font-size:9px}.toolset button{padding:7px 8px;font-size:12px}}
@@ -11,10 +11,59 @@
 @media(orientation:landscape) and (max-height:530px){
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(194px,27%);grid-template-rows:auto auto auto;gap:5px 8px;align-items:stretch}.stage{grid-column:1;grid-row:1;height:calc(100dvh - 127px);min-height:190px}.stage.split{height:calc(100dvh - 127px);min-height:190px}.control-panel{grid-column:2;grid-row:1;grid-template-columns:1fr;grid-template-rows:auto auto auto;gap:4px;padding:6px;align-content:space-between}.feedback{grid-column:1/-1;grid-row:2;margin:0}.note{grid-column:1/-1;grid-row:3}.steering{grid-template-columns:63px 1fr;gap:4px}.wheel-pad{width:63px;height:63px}.steer-controls{max-width:none;gap:1px}.steer-controls button{min-height:28px;padding:4px}.gears button{min-height:32px;padding:4px;font-size:15px}.status{margin:3px 0}.pedals button{min-height:47px;padding:5px}.sensor-status{height:15px}.section-title{font-size:10px}.stage .scene-label{top:5px;left:5px}.stage .scene-label.right{left:auto;right:5px}.stage .legend{bottom:4px;left:4px}
 }
+[hidden]{display:none!important}
+header .header-actions{display:flex;align-items:center;gap:6px}.header-actions button{font-size:13px}
+.home{max-width:960px;margin:28px auto 0;padding:0 0 24px}
+.home-intro{max-width:680px;margin:0 0 24px}.home h1{font-size:clamp(29px,5vw,45px);letter-spacing:-.045em;line-height:1.1;margin:0 0 12px}.home h2{font-size:21px;letter-spacing:-.025em;margin:0 0 10px}.home p{color:var(--muted);line-height:1.55;margin:0}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.role-card{display:flex;flex-direction:column;text-align:left;align-items:flex-start;justify-content:space-between;gap:15px;padding:23px;min-height:185px;background:linear-gradient(145deg,#203e4b,#132730);border:1px solid #365764;border-radius:16px}
+.role-card:hover,.exercise-card:hover{border-color:var(--mint)}.role-card strong{font-size:24px;letter-spacing:-.03em}.role-card span{color:var(--muted);line-height:1.45;font-size:15px}.role-card .go{color:var(--mint);font-size:14px;font-weight:700}
+.home-icon{width:46px;height:46px;padding:6px;border-radius:12px;background:#244e49;color:#a4f0d0;font-size:22px;display:grid;place-items:center}
+.home-foot{font-size:12px;margin-top:22px!important}.dashboard-title{display:flex;align-items:start;justify-content:space-between;gap:10px;margin-bottom:18px}
+.dashboard-title button{white-space:nowrap;font-size:12px}.exercise-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 24px}
+.exercise-card{display:flex;flex-direction:column;align-items:flex-start;gap:11px;min-height:150px;text-align:left;background:#162c39;border:1px solid #35505e;padding:17px;border-radius:15px;line-height:1.4}
+.exercise-card .mini{color:var(--mint);font-size:24px;line-height:1}.exercise-card strong{font-size:17px;letter-spacing:-.018em}.exercise-card small{color:var(--muted);font-weight:400;font-size:13px}.exercise-card .completion{font-size:12px;color:#9ee7bd;margin-top:auto}
+.challenge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.challenge-grid .exercise-card{min-height:150px}
+.lesson-strip{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:0 0 8px;padding:8px 11px;background:#142936;border:1px solid #35515e;border-radius:11px}.lesson-strip .lesson-name{font-weight:700;font-size:14px}.lesson-strip .lesson-step{font-size:11px;color:var(--muted);margin-top:2px}.lesson-strip .lesson-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}.lesson-actions button{font-size:12px;padding:7px 9px;min-height:33px}.lesson-actions .primary{background:#276e5c;border-color:#58a68e}
+.lesson-progress{display:flex;gap:4px;margin-top:6px;max-width:160px}.lesson-progress span{height:4px;flex:1;background:#344b57;border-radius:4px}.lesson-progress span.done{background:#72e2b9}
+.share-box{border:1px solid #365764;border-radius:12px;padding:12px;background:#142a37;margin:0 0 10px}.share-box b{font-size:14px}.share-box p{font-size:12px;color:var(--muted);line-height:1.4;margin:6px 0}.share-row{display:flex;gap:6px;align-items:center}.share-row input{min-width:0;flex:1;background:#0d1c29;border:1px solid #3b5766;color:var(--white);border-radius:8px;padding:11px}.share-row button{font-size:12px}.share-status{font-size:12px;color:var(--mint);min-height:14px}
+.teacher-tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 8px}.teacher-tools button{min-height:34px;padding:6px 9px;font-size:12px}.teacher-tools small{font-size:11px;color:var(--muted)}
+#guideAction{background:#286653;border-color:#5ca78f;color:#e2fff3}.feedback button{margin-left:auto;white-space:normal;max-width:145px;min-height:36px;padding:7px 10px;font-size:12px;flex:none}
+@media(max-width:600px){.home{margin-top:18px}.role-grid{grid-template-columns:1fr}.role-card{min-height:140px;padding:16px;gap:8px}.role-card strong{font-size:21px}.role-card span{font-size:13px}.home h1{font-size:31px}.exercise-grid{gap:8px}.exercise-card{padding:12px;gap:7px;min-height:145px}.exercise-card strong{font-size:15px}.exercise-card small{font-size:12px}.challenge-grid{grid-template-columns:1fr}.challenge-grid .exercise-card{min-height:100px}.dashboard-title{margin-bottom:14px}.lesson-strip{padding:6px 8px}.lesson-strip .lesson-name{font-size:12px}.lesson-strip .lesson-step{font-size:10px}.lesson-actions button{min-height:32px;padding:5px 7px}.feedback button{max-width:110px}.header-actions button{padding:7px 8px;font-size:12px}}
+@media(orientation:landscape) and (max-height:530px){.home{margin-top:8px}.role-grid{grid-template-columns:1fr 1fr}.home h1{font-size:26px}.role-card{min-height:135px;padding:12px;gap:6px}.home-intro{margin-bottom:14px}.lesson-strip{margin-bottom:5px;padding:4px 7px}.lesson-strip .lesson-name{font-size:12px}.lesson-strip .lesson-step{font-size:10px}.lesson-strip .lesson-actions button{min-height:28px;padding:4px 7px}.lesson-progress{margin-top:3px}.lesson-active .stage,.lesson-active .stage.split{height:calc(100dvh - 172px);min-height:171px}.teacher-active .stage,.teacher-active .stage.split{height:calc(100dvh - 209px);min-height:165px}.feedback button{min-height:28px;padding:4px 8px;font-size:10px}}
 </style>
 </head>
 <body>
-<header><div class="brand"><div class="mark" aria-hidden="true">↗</div><div><b>Driving Prototype</b><small>Steering playground · V0.2.1</small></div></div><button id="settingsBtn" aria-expanded="false" aria-controls="settings">⚙ Settings</button></header>
+<header><div class="brand"><div class="mark" aria-hidden="true">↗</div><div><b>Driving Prototype</b><small>Practice & teaching · V0.3</small></div></div><div class="header-actions"><button id="homeBtn" hidden>← Menu</button><button id="settingsBtn" aria-expanded="false" aria-controls="settings" hidden>⚙ Settings</button></div></header>
+<section class="home" id="welcome">
+ <div class="home-intro"><h1>Let's make driving simpler.</h1><p>Choose how you want to use the practice car park.</p></div>
+ <div class="role-grid">
+  <button class="role-card" id="pupilRole"><div class="home-icon" aria-hidden="true">P</div><strong>I'm a pupil</strong><span>Learn at your own pace, practise parking and build your confidence.</span><span class="go">Start learning →</span></button>
+  <button class="role-card" id="instructorRole"><div class="home-icon" aria-hidden="true">I</div><strong>I'm an instructor</strong><span>Demonstrate steering, set up parking mistakes and share exercises with your pupils.</span><span class="go">Open teaching tools →</span></button>
+ </div>
+ <p class="home-foot">Free prototype · No accounts, ads or personal data required.</p>
+</section>
+<section class="home" id="dashboard" hidden>
+ <div class="dashboard-title"><div><h1 id="dashTitle">Ready to practise?</h1><p id="dashDesc">Pick an exercise to get started.</p></div><button id="switchRole">Switch role</button></div>
+ <div class="exercise-grid">
+  <button class="exercise-card" data-exercise="free"><span class="mini" aria-hidden="true">↔</span><strong id="freeTitle">Steering playground</strong><small id="freeDescription">Explore the car park without instructions or time limits.</small></button>
+  <button class="exercise-card" data-exercise="guide"><span class="mini" aria-hidden="true">↶</span><strong>45° reverse bay parking</strong><small id="guideDescription">Follow the guided left-side manoeuvre with step-by-step prompts.</small><span class="completion" id="guideDone" hidden>✓ Completed on this device</span></button>
+ </div>
+ <h2>Parking correction challenges</h2>
+ <p style="margin-bottom:12px">Start from a difficult position and work out how to finish safely. Use forward and reverse as often as you need.</p>
+ <div class="challenge-grid">
+  <button class="exercise-card" data-exercise="left"><span class="mini" aria-hidden="true">↖</span><strong>Too close to the left line</strong><small>Work out how to bring the rear towards the middle of the bay.</small><span class="completion" id="leftDone" hidden>✓ Completed on this device</span></button>
+  <button class="exercise-card" data-exercise="right"><span class="mini" aria-hidden="true">↗</span><strong>Too close to the right line</strong><small>Correct your approach without clipping the adjacent car.</small><span class="completion" id="rightDone" hidden>✓ Completed on this device</span></button>
+  <button class="exercise-card" data-exercise="crooked"><span class="mini" aria-hidden="true">↕</span><strong>Not quite straight</strong><small>Pull out or adjust as needed, then finish aligned inside the bay.</small><span class="completion" id="crookedDone" hidden>✓ Completed on this device</span></button>
+ </div>
+ <p class="home-foot" id="dashFoot">Completed exercises are saved only on this device.</p>
+</section>
+<div id="simulator" hidden>
+<div class="lesson-strip">
+ <div><div class="lesson-name" id="lessonName">Steering playground</div><div class="lesson-step" id="lessonStep">Free practice</div><div class="lesson-progress" id="lessonProgress" hidden><span></span><span></span><span></span><span></span></div></div>
+ <div class="lesson-actions"><button id="demoBtn" class="primary" hidden>▶ Play demo</button><button id="shareBtn" hidden>Share homework</button></div>
+</div>
+<div id="shareBox" class="share-box" hidden><b>Share this exercise</b><p>The link opens the exact exercise in pupil mode. No pupil account or completion report is sent to you yet.</p><div class="share-row"><input readonly id="homeworkLink" aria-label="Homework link"><button id="copyHomework">Copy</button><button id="nativeShare" hidden>Share</button><button id="closeShare">Close</button></div><div id="shareStatus" class="share-status" role="status"></div></div>
+<div id="teacherTools" class="teacher-tools" hidden><button id="dragCar" aria-pressed="false">Reposition car</button><button id="rotateLeft" aria-label="Rotate car left" hidden>↶ 15°</button><button id="rotateRight" aria-label="Rotate car right" hidden>↷ 15°</button><small id="teacherHint">Use the controls to demonstrate, or reposition the car.</small></div>
 <section id="settings" class="settings" hidden>
 <div class="setting"><label for="vehicle">Your vehicle</label><select id="vehicle"><option value="hatch">Small hatchback</option><option value="family">Family car</option><option value="suv">Large SUV</option></select><small>Changes wheelbase, width, length and turning circle; resets your position.</small></div>
 <div class="setting"><label for="parked">Parked cars</label><input type="checkbox" id="parked" checked><small>Cars either side of the target bay and opposite.</small></div>
@@ -33,14 +82,14 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(194px,27%);grid-tem
 <div class="scene" id="topScene"><canvas id="top" aria-label="Overhead view of car park"></canvas><div class="scene-label">OVERHEAD</div><div class="scene-label right" id="zoomLabel">1.0×</div><div class="legend" id="legend"><span class="dot" style="background:#ffc96b"></span>Front &nbsp; <span class="dot" style="background:#6de5b6"></span>Rear wheel paths</div></div>
 <div class="scene" id="driverScene" hidden><canvas id="driver" aria-label="Right-hand drive cockpit with left, rear and right mirrors"></canvas><div class="scene-label">DRIVER</div></div>
 </div>
-<div class="feedback" id="feedback"><div class="symbol" id="symbol">↗</div><div><b id="feedbackTitle">Explore at your own pace</b><p id="feedbackBody">Try steering left in reverse. Notice where the rear goes and how the front swings.</p></div></div>
+<div class="feedback" id="feedback"><div class="symbol" id="symbol">↗</div><div><b id="feedbackTitle">Explore at your own pace</b><p id="feedbackBody">Try steering left in reverse. Notice where the rear goes and how the front swings.</p></div><button id="guideAction" hidden>Ready</button><button id="hintBtn" hidden>Get a hint</button></div>
 <section class="control-panel">
 <div><div class="section-title">Steering</div><div class="steering"><div class="wheel-pad" id="wheelPad" role="slider" tabindex="0" aria-label="Drag around steering wheel to steer" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0"><canvas id="wheel"></canvas></div><div class="steer-controls"><div id="steerText">Straight</div><input aria-label="Steering angle" type="range" id="steer" min="-100" max="100" value="0"><div class="buttons"><button id="left" aria-label="Steer left">←</button><button id="centre">Centre</button><button id="right" aria-label="Steer right">→</button></div></div></div></div>
 <div><div class="section-title">Gear</div><div class="gears"><button id="drive" aria-pressed="false">D<span>Drive</span></button><button id="neutral" aria-pressed="false">N<span>Neutral</span></button><button id="reverse" class="selected" aria-pressed="true">R<span>Reverse</span></button></div><div class="status"><span>Speed <strong id="speed">0 mph</strong></span><span id="vehicleLabel">Hatchback</span></div><div class="sensor-status" id="sensorStatus" hidden><span></span><span></span><span></span><span></span><span></span><label id="distance">Clear</label></div></div>
 <div><div class="section-title">Pedals</div><div class="pedals"><button id="brake" class="brake">Brake<small>Stop</small></button><button id="move" class="move">Accelerate<small>Hold to move</small></button></div></div>
 </section>
 <div class="note">Simulation for learning, not a real-driving assessment. Vehicle and mirror geometry are approximate. Keyboard: arrows steer, Space moves, D/R select gear, S stops, C centres.</div>
-</main>
+</main></div>
 <script>
 "use strict";
 const $=id=>document.getElementById(id), PI=Math.PI, TAU=2*PI, clamp=(x,l,h)=>Math.max(l,Math.min(h,x)), rad=d=>d*PI/180;
@@ -48,6 +97,9 @@ const cars={hatch:{label:"Hatchback",wb:2.52,w:1.72,front:.77,rear:.67,lock:35,c
 const bayW=2.7, bayStart=5.4,bayEnd=10.5, lot={x:16.2,z:11.35};
 let model=cars.hatch, pose={x:-1.35,z:3.4,a:PI/2}, steering=0, gear=-1, moving=false, speed=0, view="top",zoom=1.0,blocked=false, hasMoved=false, success=false, lastFeedback="", motion=false,motionBase=null,motionLast=0, audio=null,lastBeep=0,lastTime=0;
 let parkedEnabled=true, paths=true, help=true, sensors=false;
+let role=null,exercise="free",activeExercise=false,guidePhase=0,autoDemo=false,demoResumeAt=0,guideNotice="",hintLevel=0,dragMode=false,topProjection=null,lastLessonUI="",progress={};
+try{progress=JSON.parse(localStorage.getItem("driving-prototype-progress")||"{}")||{}}catch(e){}
+const exerciseLabels={free:"Steering playground",guide:"45° reverse bay parking",left:"Too close to the left line",right:"Too close to the right line",crooked:"Not quite straight"};
 const SENSOR_RANGE=1.6;let testUntil=0,vibration=false,lastVibration=0;
 const vibrationSupported=typeof navigator!=="undefined"&&typeof navigator.vibrate==="function";
 const parkedSpec=[[-1,1,"#adbbc3"],[1,1,"#b15c49"],[-4,1,"#768f9e"],[3,1,"#d4bb72"],[-3,-1,"#8d9e9f"],[0,-1,"#a778a0"],[3,-1,"#b9c5c8"]];
@@ -64,7 +116,7 @@ function wheelAngle(){return steering*4.5}
 function setSteer(s){steering=clamp(s,-100,100);$("steer").value=Math.round(steering);$("steerText").textContent=Math.abs(steering)<1?"Straight":Math.round(Math.abs(steering))+"% "+(steering<0?"left":"right");$("wheelPad").setAttribute("aria-valuenow",Math.round(steering))}
 function stop(){moving=false;speed=0;$("move").classList.remove("engaged")}
 function setGear(g){stop();gear=g;for(let [id,val] of [["drive",1],["neutral",0],["reverse",-1]]){let b=$(id);b.classList.toggle("selected",g===val);b.setAttribute("aria-pressed",g===val)}}
-function reset(){stop();pose={x:-1.35,z:3.4,a:PI/2};setSteer(0);setGear(-1);hasMoved=false;blocked=false;success=false}
+function reset(){stop();autoDemo=false;demoResumeAt=0;guidePhase=0;guideNotice="";hintLevel=0;pose=initialPose();setSteer(0);setGear(exercise==="guide"?0:-1);hasMoved=false;blocked=false;success=false;dragMode=false;lastFeedback="";lastLessonUI="";refreshTeacherTools();updateLessonUI()}
 function setView(v){view=v;$("stage").classList.toggle("split",v==="split");$("topScene").hidden=v==="driver";$("driverScene").hidden=v==="top";document.querySelectorAll("[data-view]").forEach(b=>{b.classList.toggle("selected",b.dataset.view===v);b.setAttribute("aria-pressed",b.dataset.view===v)})}
 function setZoom(z){zoom=clamp(z,0.85,2.9);$("zoomLabel").textContent=zoom.toFixed(1)+"×";$("zoomOut").disabled=zoom<=.86;$("zoomIn").disabled=zoom>=2.89}
 function canvasCtx(id){let c=$(id),r=c.getBoundingClientRect();if(r.width<1||r.height<1)return null;let d=Math.min(window.devicePixelRatio||1,2),w=Math.round(r.width*d),h=Math.round(r.height*d);if(c.width!==w||c.height!==h){c.width=w;c.height=h}let ctx=c.getContext("2d");ctx.setTransform(d,0,0,d,0,0);return {ctx,w:r.width,h:r.height}}
@@ -82,11 +134,13 @@ ctx.fillStyle=shade(m.color,.9);rounded(ctx,-w*.31,-m.wb*k+.82*k,w*.62,Math.max(
 for(let s of [-1,1]){ctx.fillStyle="#213744";rounded(ctx,s*w*.47-.1*k,-m.wb*k+.63*k,.2*k,.32*k,.05*k);ctx.fill();ctx.fillStyle="#f5f6dc";ctx.fillRect(s*w*.28-.11*k,-front+.09*k,.22*k,.10*k);ctx.fillStyle="#ed796d";ctx.fillRect(s*w*.3-.12*k,rear-.13*k,.24*k,.10*k)}ctx.fillStyle=active&&gear===-1?"#f3f8e8":"#c4ccd0";ctx.fillRect(-.22*k,rear-.12*k,.44*k,.08*k);
 if(active){for(let side of [-1,1])for(let axle of [0,m.wb]){ctx.save();ctx.translate(side*w*.47,-axle*k);ctx.rotate(axle>0?wheelSpin:0);ctx.fillStyle="#152126";rounded(ctx,-.13*k,-.37*k,.26*k,.74*k,.045*k);ctx.fill();ctx.strokeStyle=axle>0?"#ffce77":"#89ddbb";ctx.lineWidth=Math.max(.65,k*.028);ctx.stroke();ctx.fillStyle="#88969e";ctx.fillRect(-.023*k,-.20*k,.046*k,.40*k);ctx.restore()}}
 ctx.restore()}
-function topRender(){let C=canvasCtx("top");if(!C)return;let {ctx,w,h}=C;let k=Math.min(w/34,h/24)*zoom;let cx=pose.x*(zoom-0.85)/2.05,cz=pose.z*(zoom-0.85)/2.05;let map=(x,z)=>[w/2+(x-cx)*k,h/2-(z-cz)*k];ctx.fillStyle="#273e39";ctx.fillRect(0,0,w,h);let tl=map(-lot.x,lot.z),br=map(lot.x,-lot.z);ctx.fillStyle="#536066";ctx.fillRect(tl[0],tl[1],br[0]-tl[0],br[1]-tl[1]);ctx.strokeStyle="#9aa99b";ctx.lineWidth=Math.max(2,k*.13);ctx.strokeRect(tl[0],tl[1],br[0]-tl[0],br[1]-tl[1]);for(let sign of [-1,1]){for(let i=-5;i<=5;i++){let left=(i-.5)*bayW,right=(i+.5)*bayW;let p1=map(left,sign*bayStart),p2=map(right,sign*bayEnd);if(sign===1&&i===0){ctx.fillStyle="#43816b88";ctx.fillRect(Math.min(p1[0],p2[0]),Math.min(p1[1],p2[1]),Math.abs(p2[0]-p1[0]),Math.abs(p2[1]-p1[1]));let label=map(0,8.9);ctx.fillStyle="#dbffee";ctx.font="bold "+Math.max(8,k*.35)+"px system-ui";ctx.textAlign="center";ctx.fillText("TARGET",...label)}line(ctx,[map(left,sign*bayStart),map(left,sign*bayEnd),map(right,sign*bayEnd),map(right,sign*bayStart)],"#e5e9e5",Math.max(1.2,k*.085))}}
+function topRender(){let C=canvasCtx("top");if(!C)return;let {ctx,w,h}=C;let k=Math.min(w/34,h/24)*zoom;let cx=pose.x*(zoom-0.85)/2.05,cz=pose.z*(zoom-0.85)/2.05;topProjection={k,cx,cz,w,h};let map=(x,z)=>[w/2+(x-cx)*k,h/2-(z-cz)*k];ctx.fillStyle="#273e39";ctx.fillRect(0,0,w,h);let tl=map(-lot.x,lot.z),br=map(lot.x,-lot.z);ctx.fillStyle="#536066";ctx.fillRect(tl[0],tl[1],br[0]-tl[0],br[1]-tl[1]);ctx.strokeStyle="#9aa99b";ctx.lineWidth=Math.max(2,k*.13);ctx.strokeRect(tl[0],tl[1],br[0]-tl[0],br[1]-tl[1]);for(let sign of [-1,1]){for(let i=-5;i<=5;i++){let left=(i-.5)*bayW,right=(i+.5)*bayW;let p1=map(left,sign*bayStart),p2=map(right,sign*bayEnd);if(sign===1&&i===0){ctx.fillStyle="#43816b88";ctx.fillRect(Math.min(p1[0],p2[0]),Math.min(p1[1],p2[1]),Math.abs(p2[0]-p1[0]),Math.abs(p2[1]-p1[1]));let label=map(0,8.9);ctx.fillStyle="#dbffee";ctx.font="bold "+Math.max(8,k*.35)+"px system-ui";ctx.textAlign="center";ctx.fillText("TARGET",...label)}line(ctx,[map(left,sign*bayStart),map(left,sign*bayEnd),map(right,sign*bayEnd),map(right,sign*bayStart)],"#e5e9e5",Math.max(1.2,k*.085))}}
 for(let i=-14;i<=14;i+=4){let q=map(i,0);ctx.fillStyle="#96a1a24a";ctx.fillRect(q[0],q[1],k*1.6,Math.max(1,k*.05))}
 if(parkedEnabled)for(const o of parked)drawCar(ctx,o.p,o.m,map,k,false);
 if(paths&&gear!==0){let p=pose, pp=[[],[],[],[]];for(let i=0;i<42;i++){for(let s of [-1,1])for(let f of [0,model.wb]){let j=(s===1?2:0)+(f?1:0),v=local(p,s*model.w*.47,f);pp[j].push(map(v.x,v.z))}p=nextPose(p,gear*.14,steering,model);if(collides(p,model))break}ctx.setLineDash([Math.max(2,k*.19),Math.max(2,k*.14)]);pp.forEach((v,i)=>line(ctx,v,i%2?"#ffcf77":"#83f2bd",Math.max(1.4,k*.075)));ctx.setLineDash([])}
-drawCar(ctx,pose,model,map,k,true);if((sensors||vibration)&&clearance()<SENSOR_RANGE){let d=clearance(),p=bodyPoly(pose,model).map(v=>map(v.x,v.z));poly(ctx,p,null,d<.3?"#ff8478":"#ffd383",Math.max(2,k*.12))}
+drawCar(ctx,pose,model,map,k,true);
+if(exercise==="guide"&&guidePhase===0){let driverPos=local(pose,model.w*.23,model.wb*.64),p=map(driverPos.x,driverPos.z),bay=map(0,bayStart);ctx.setLineDash([5,4]);line(ctx,[p,bay],"#ffe3a2",Math.max(1.4,k*.08));ctx.setLineDash([]);ctx.fillStyle="#ffe3a2";ctx.beginPath();ctx.arc(p[0],p[1],Math.max(3,k*.14),0,TAU);ctx.fill();ctx.fillStyle="#fff";ctx.font="600 "+Math.max(10,k*.34)+"px system-ui";ctx.textAlign="center";ctx.fillText("Driver position",p[0],p[1]-k*.95)}
+if((sensors||vibration)&&clearance()<SENSOR_RANGE){let d=clearance(),p=bodyPoly(pose,model).map(v=>map(v.x,v.z));poly(ctx,p,null,d<.3?"#ff8478":"#ffd383",Math.max(2,k*.12))}
 }
 function worldPoint(p,x,y,z){let q=local(p,x,z);return {x:q.x,y,z:q.z}}
 function clipNear(points,near=.19){let result=[];for(let i=0;i<points.length;i++){let p=points[i],q=points[(i+1)%points.length],inside=p.z>=near,next=q.z>=near;if(inside)result.push(p);if(inside!==next){let t=(near-p.z)/(q.z-p.z);result.push({x:p.x+(q.x-p.x)*t,y:p.y+(q.y-p.y)*t,z:near})}}return result}
@@ -134,8 +188,8 @@ mirror(ctx,w-mw-Math.max(7,w*.02),sideY,mw,mh,camera(model.w/2+.18,model.wb*.73,
 let wr=Math.min(h*.145,w*.14);let wx=w*.72,wy=h*.845;ctx.fillStyle="#0d1920";rounded(ctx,wx-wr*1.25,wy-wr*1.30,wr*2.5,wr*.85,wr*.22);ctx.fill();ctx.fillStyle="#c5d7de";ctx.font="600 "+Math.max(9,wr*.26)+"px system-ui";ctx.textAlign="center";ctx.fillText((Math.abs(speed)*2.237).toFixed(0)+" mph  "+(gear===1?"D":gear===-1?"R":"N"),wx,wy-wr*.90);wheelArt(ctx,wx,wy,wr,wheelAngle());ctx.fillStyle="#0e1c25";rounded(ctx,w*.34,h*.8,w*.14,h*.13,6);ctx.fill();ctx.fillStyle="#72e2b9";ctx.font="bold "+Math.max(10,h*.042)+"px system-ui";ctx.fillText(gear===1?"D":gear===-1?"R":"N",w*.41,h*.881);
 }
 function wheelRender(){let C=canvasCtx("wheel");if(C){let {ctx,w,h}=C;ctx.clearRect(0,0,w,h);wheelArt(ctx,w/2,h/2,Math.min(w,h)*.47,wheelAngle())}}
-function checkPark(){const p=bodyPoly(pose,model);const angleErr=Math.abs(Math.sin(pose.a));return hasMoved&&angleErr<.12&&p.every(q=>Math.abs(q.x)<bayW/2-.08&&q.z>bayStart+.05&&q.z<bayEnd-.05)}
-function updateFeedback(d){let t,b,warn=false,sym="↗";success=checkPark();if(success){t="Nicely parked!";b="Your car is aligned and inside the target bay in this simulation.";sym="✓"}else if(blocked){t="Stop and reassess";b="You've reached an obstacle or the edge of the practice area. Choose a safe direction and make a small correction.";warn=true;sym="!"}else if(d<.65){t="Check your clearance";b=help?"Take your time. Stop, check all around, and decide which direction the car needs to move.":"Obstacle nearby.";warn=true;sym="!"}else if(!help){t="Free practice";b="No learning hints. Take your time and practise independently."}else if(!hasMoved){t="Explore at your own pace";b="Try left steering in reverse. Notice where the rear goes and how the front swings."}else if(gear===-1&&Math.abs(steering)>8){let dir=steering<0?"left":"right",op=steering<0?"right":"left";t="You're learning to steer in reverse";b="The rear turns towards the "+dir+"; the front swings towards the "+op+". Try small changes and observe the wheel paths."}else if(gear===1&&Math.abs(steering)>8){t="Watch the turning circle";b="The front leads the turn while the rear wheels follow a tighter path."}else{t="Take your time";b=gear===0?"Select drive or reverse when you're ready.":"With the wheels straight, the car follows a straight path. Adjust when you're ready."}let key=t+b+warn;if(key!==lastFeedback){lastFeedback=key;$("feedbackTitle").textContent=t;$("feedbackBody").textContent=b;$("symbol").textContent=sym;$("feedback").classList.toggle("warn",warn)}}
+function checkPark(){const p=bodyPoly(pose,model);const angleErr=Math.abs(Math.sin(pose.a));const depthMargin=Math.min(.05,Math.max(.009,(bayEnd-bayStart-(model.wb+model.front+model.rear))*.25));return hasMoved&&angleErr<.12&&p.every(q=>Math.abs(q.x)<bayW/2-.08&&q.z>bayStart+depthMargin&&q.z<bayEnd-depthMargin)}
+function freeFeedback(d){let t,b,warn=false,sym="↗";success=checkPark();if(success){t="Nicely parked!";b="Your car is aligned and inside the target bay in this simulation.";sym="✓"}else if(blocked){t="Stop and reassess";b="You've reached an obstacle or the edge of the practice area. Choose a safe direction and make a small correction.";warn=true;sym="!"}else if(d<.65){t="Check your clearance";b=help?"Take your time. Stop, check all around, and decide which direction the car needs to move.":"Obstacle nearby.";warn=true;sym="!"}else if(!help){t="Free practice";b="No learning hints. Take your time and practise independently."}else if(!hasMoved){t="Explore at your own pace";b="Try left steering in reverse. Notice where the rear goes and how the front swings."}else if(gear===-1&&Math.abs(steering)>8){let dir=steering<0?"left":"right",op=steering<0?"right":"left";t="You're learning to steer in reverse";b="The rear turns towards the "+dir+"; the front swings towards the "+op+". Try small changes and observe the wheel paths."}else if(gear===1&&Math.abs(steering)>8){t="Watch the turning circle";b="The front leads the turn while the rear wheels follow a tighter path."}else{t="Take your time";b=gear===0?"Select drive or reverse when you're ready.":"With the wheels straight, the car follows a straight path. Adjust when you're ready."}let key=t+b+warn;if(key!==lastFeedback){lastFeedback=key;$("feedbackTitle").textContent=t;$("feedbackBody").textContent=b;$("symbol").textContent=sym;$("feedback").classList.toggle("warn",warn)}}
 // Browser audio must be unlocked by a direct user interaction, especially on iOS.
 function soundStatus(text){$("soundStatus").textContent=text}
 function tone(frequency=880,when=null,length=.13){
@@ -192,16 +246,235 @@ function hapticAlert(t,d){
 }
 function testHaptic(){if(vibrateDevice([90,100,90]))$("vibrationStatus").textContent="Test pulses requested. If you cannot feel them, check your phone settings.";else $("vibrationStatus").textContent="Vibration is not available or permitted on this device."}
 function sensorUI(d){let st=$("sensorStatus");st.hidden=!(sensors||vibration);if(!sensors&&!vibration)return;let n=d>=SENSOR_RANGE?0:clamp(Math.ceil((SENSOR_RANGE-d)/(SENSOR_RANGE/5)),1,5);[...st.querySelectorAll("span")].forEach((v,i)=>v.classList.toggle("lit",i<n));st.classList.toggle("alert",d<.85);st.classList.toggle("danger",d<.3);$("distance").textContent=gear===0?"Neutral":d>=SENSOR_RANGE?"Clear":d.toFixed(2)+" m"}
-function frame(time){let dt=Math.min(.04,(time-lastTime)/1000||0);lastTime=time;if(moving&&gear){speed=gear*1.3;let p=nextPose(pose,speed*dt,steering,model);if(!collides(p,model)){pose=p;hasMoved=true;blocked=false}else{blocked=true;stop()}}else speed=0;let d=clearance();if(view!=="driver")topRender();if(view!=="top")driverRender();wheelRender();$("speed").textContent=Math.round(Math.abs(speed)*2.237)+" mph";sensorUI(d);updateFeedback(d);beep(time,d);hapticAlert(time,d);requestAnimationFrame(frame)}
-function bind(){ $("settingsBtn").onclick=()=>{let b=$("settings");b.hidden=!b.hidden;$("settingsBtn").setAttribute("aria-expanded",!b.hidden)};document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));$("zoomOut").onclick=()=>setZoom(zoom-.25);$("zoomIn").onclick=()=>setZoom(zoom+.25);$("reset").onclick=reset;$("steer").oninput=e=>setSteer(+e.target.value);$("left").onclick=()=>setSteer(steering-20);$("right").onclick=()=>setSteer(steering+20);$("centre").onclick=()=>{setSteer(0);if(motion)motionBase=null};$("drive").onclick=()=>{setGear(1);startAudio()};$("neutral").onclick=()=>setGear(0);$("reverse").onclick=()=>{setGear(-1);startAudio()};$("brake").onpointerdown=stop;$("brake").onclick=stop;
-let move=$("move");move.onpointerdown=e=>{e.preventDefault();move.setPointerCapture(e.pointerId);if(gear){startAudio();moving=true;move.classList.add("engaged")}};move.onpointerup=move.onpointercancel=move.onlostpointercapture=stop;move.onkeydown=e=>{if(e.code==="Space"||e.code==="Enter"){e.preventDefault();if(gear){startAudio();moving=true;move.classList.add("engaged")}}};move.onkeyup=e=>{if(e.code==="Space"||e.code==="Enter")stop()};window.addEventListener("blur",stop);document.addEventListener("visibilitychange",stop);
+// Role-based practice and teaching. No personal data or server is required.
+function validExercise(id){return Object.prototype.hasOwnProperty.call(exerciseLabels,id)}
+function isChallenge(){return ["left","right","crooked"].includes(exercise)}
+function initialPose(){
+ if(exercise==="guide")return{x:-model.wb*.64,z:3.4,a:PI/2};
+ if(isChallenge()){
+  const sign=exercise==="left"?1:-1;
+  let p=exercise==="crooked"?{x:0,z:5.35,a:PI-.35}:{x:sign*Math.min(.31,(bayW-model.w)/2-.14),z:5.15,a:PI+sign*.17};
+  // A larger selected car must never start inside another vehicle.
+  for(let i=0;i<40&&collides(p,model);i++)p={...p,z:p.z-.10};
+  return collides(p,model)?{x:0,z:2.5,a:PI}:p
+ }
+ return{x:-1.35,z:3.4,a:PI/2}
+}
+function hideSettings(){$("settings").hidden=true;$("settingsBtn").setAttribute("aria-expanded","false")}
+function refreshProgress(){for(let id of ["guide","left","right","crooked"])$(id+"Done").hidden=role!=="pupil"||!progress[id]}
+function recordCompletion(id){
+ if(role!=="pupil"||!validExercise(id)||id==="free"||progress[id])return;
+ progress[id]=true;try{localStorage.setItem("driving-prototype-progress",JSON.stringify(progress))}catch(e){}
+ refreshProgress()
+}
+function setRole(r){
+ if(r!=="pupil"&&r!=="instructor")return;
+ role=r;showDashboard();
+ $("dashTitle").textContent=r==="instructor"?"Instructor toolkit":"Ready to practise?";
+ $("dashDesc").textContent=r==="instructor"?"Demonstrate a manoeuvre, reposition the car or share an interactive exercise.":"Choose an exercise to build your confidence.";
+ $("freeTitle").textContent=r==="instructor"?"Free teaching board":"Steering playground";
+ $("freeDescription").textContent=r==="instructor"?"Move, rotate and steer the car to demonstrate a scenario.":"Explore the car park without instructions or time limits.";
+ $("guideDescription").textContent=r==="instructor"?"Play or pause the guided demonstration, or control the car yourself.":"Follow the guided left-side manoeuvre with step-by-step prompts.";
+ $("dashFoot").textContent=r==="instructor"?"Shareable links are included. Linked pupil accounts and reporting are not yet available.":"Completed exercises are saved only on this device.";
+ refreshProgress()
+}
+function showDashboard(){
+ stop();autoDemo=false;activeExercise=false;dragMode=false;vibrateDevice(0);hideSettings();
+ $("welcome").hidden=!!role;$("dashboard").hidden=!role;$("simulator").hidden=true;$("settingsBtn").hidden=true;$("homeBtn").hidden=true;refreshProgress()
+}
+function switchRole(){
+ role=null;showDashboard()
+}
+function openExercise(id){
+ if(!validExercise(id))return;if(!role)role="pupil";
+ exercise=id;activeExercise=true;$("welcome").hidden=true;$("dashboard").hidden=true;$("simulator").hidden=false;
+ $("homeBtn").hidden=false;$("settingsBtn").hidden=false;$("shareBox").hidden=true;hideSettings();
+ $("simulator").classList.toggle("lesson-active",id!=="free");
+ $("simulator").classList.toggle("teacher-active",role==="instructor"&&id!=="guide");
+ reset();setView("top");setZoom(id==="free"?1.0:1.15);updateLessonUI();
+ if(typeof window.scrollTo==="function")window.scrollTo(0,0)
+}
+function launch(){
+ try{
+  const id=new URL(window.location.href).searchParams.get("exercise");
+  if(id&&validExercise(id)){setRole("pupil");openExercise(id);return}
+ }catch(e){}
+ switchRole()
+}
+function refreshTeacherTools(){
+ const visible=activeExercise&&role==="instructor"&&exercise!=="guide";
+ $("teacherTools").hidden=!visible;$("dragCar").setAttribute("aria-pressed",dragMode);
+ $("dragCar").textContent=dragMode?"✓ Done repositioning":"Reposition car";
+ $("rotateLeft").hidden=!dragMode;$("rotateRight").hidden=!dragMode;
+ $("teacherHint").textContent=dragMode?"Drag the car in overhead view, or rotate it in 15° steps.":"Use the controls to demonstrate, or reposition the car.";
+ if($("top").style)$("top").style.touchAction=dragMode?"none":"auto"
+}
+function updateLessonUI(){
+ let p=exercise==="guide"?guidePhase:0;
+ let key=role+":"+exercise+":"+p+":"+autoDemo+":"+hintLevel+":"+help+":"+success;
+ if(key===lastLessonUI)return;lastLessonUI=key;
+ $("lessonName").textContent=role==="instructor"&&exercise==="free"?"Free teaching board":exerciseLabels[exercise];
+ $("shareBtn").hidden=role!=="instructor";$("demoBtn").hidden=role!=="instructor"||exercise!=="guide";
+ $("demoBtn").textContent=autoDemo?"Ⅱ Pause demo":guidePhase===4?"↺ Replay demo":"▶ Play demo";
+ $("lessonProgress").hidden=exercise!=="guide";
+ [...$("lessonProgress").querySelectorAll("span")].forEach((el,i)=>el.classList.toggle("done",i<p));
+ $("lessonStep").textContent=exercise==="guide"?(p===4?"Complete":"Step "+(p+1)+" of 4 · "+["Position","Pull out","Reverse and steer","Straighten & finish"][p]):isChallenge()?(success?"Challenge complete":"Independent correction · No time limit"):"Free practice";
+ $("guideAction").hidden=exercise!=="guide"||!(p===0||p===4);
+ $("guideAction").textContent=p===4?"Try a challenge":"Checks understood";
+ $("hintBtn").hidden=!isChallenge()||!help||success;
+ $("hintBtn").textContent=hintLevel===0?"Get a hint":hintLevel===1?"Another hint":"Hide hints"
+}
+function guideCanMove(){
+ if(dragMode){guideNotice="Finish repositioning the car before driving.";return false}
+ if(exercise!=="guide")return true;
+ if(guidePhase===0){guideNotice="Begin by confirming the position and observation prompt.";return false}
+ if(guidePhase===4){guideNotice="Exercise complete. Reset to repeat it.";return false}
+ let ok=guidePhase===1?gear===1&&steering>=97:guidePhase===2?gear===-1&&steering<=-97:gear===-1&&Math.abs(steering)<=2;
+ if(!ok)guideNotice=guidePhase===1?"Select D and full right lock first.":guidePhase===2?"Select R and full left lock first.":"Select R and centre the steering wheel first.";
+ return ok
+}
+function setFeedback(t,b,warn=false,sym="↗"){
+ let key=t+"|"+b+"|"+warn+"|"+sym;
+ if(key===lastFeedback)return;lastFeedback=key;
+ $("feedbackTitle").textContent=t;$("feedbackBody").textContent=b;$("symbol").textContent=sym;
+ $("feedback").classList.toggle("warn",warn)
+}
+function updateExerciseFeedback(d){
+ if(exercise==="free"){
+  if(dragMode){setFeedback("Reposition the car","Drag in the overhead view or use the rotation buttons. When you're ready, tap Done repositioning.");return}
+  freeFeedback(d);return
+ }
+ if(exercise==="guide"){
+  success=guidePhase===4;
+  const notes=[
+   ["Position alongside the bay","The car is close to the bays on your left. The simulated driver's position lines up with the centre of the chosen space. Check all around."],
+   ["Full right lock, then pull out","Select D, steer fully right, check over your right shoulder and move forwards slowly. We will pause at the simulated 45° position."],
+   ["Full left lock, then reverse","Check the left mirror. In your instructor's method, look for the whole space in the mirror; this simulation uses the 45° position as an approximation. Select R, apply full left lock and reverse slowly."],
+   ["Straighten and reverse","The car is now straight and aligned with the bay. Centre the wheel, keep R selected and continue reversing slowly, with full observations."],
+   ["Well done — parked!","You've completed the guided manoeuvre and the car is within the bay. Practise independently next. Real reference points vary by car and seating position."]
+  ];
+  if(blocked){setFeedback("Stop and reassess","The simulated car has reached an obstacle. Reset this guided exercise or practise freely to try a correction.",true,"!");return}
+  let [t,b]=notes[guidePhase];
+  if(guideNotice&&!moving&&guidePhase<4)b=guideNotice+" "+b;
+  setFeedback(t,b,false,guidePhase===4?"✓":String(guidePhase+1));
+  return
+ }
+ success=checkPark()&&Math.cos(pose.a)<-.98;
+ if(success){recordCompletion(exercise);setFeedback("Great correction!","You have brought the car back into alignment and parked within the chosen bay. Keep practising different approaches.",false,"✓");return}
+ if(dragMode){setFeedback("Choose a starting position","Reposition the car in overhead view, then finish repositioning to demonstrate the correction.");return}
+ if(blocked){setFeedback("Stop and check your clearance","You reached an obstacle. You can still pull away or change your steering. There is no penalty for taking time to correct.",true,"!");return}
+ let t=exerciseLabels[exercise],b="Take your time. Look at the rear and front wheel paths. Use forward or reverse to adjust your approach.";
+ if(exercise==="left")b="The rear is approaching the left-hand line from the driver's perspective. Work out how to bring it back towards the centre.";
+ if(exercise==="right")b="The rear is approaching the right-hand line from the driver's perspective. Work out how to bring it back towards the centre.";
+ if(exercise==="crooked")b="The car is angled across the space. Decide how to make it straight and centred, using forward or reverse.";
+ if(hintLevel===1&&help)b="Pause and identify which way the rear needs to move. In reverse, left steering moves the rear left and right steering moves it right; the front swings the other way.";
+ if(hintLevel>=2&&help)b="If there is sufficient clearance, try straightening the wheels before turning again. If you cannot safely correct the approach, pull forward, reposition and try again.";
+ if(d<.65){t="Check your clearance";b="Stop and assess the available space. "+b}
+ setFeedback(t,b,d<.65,d<.65?"!":"↗")
+}
+function demoContinue(time){
+ if(guidePhase===0)guidePhase=1;
+ if(guidePhase>=4){autoDemo=false;stop();return}
+ setGear(guidePhase===1?1:-1);setSteer(guidePhase===1?100:guidePhase===2?-100:0);
+ guideNotice="";moving=true;demoResumeAt=time+500;$("move").classList.add("engaged")
+}
+function toggleDemo(){
+ if(role!=="instructor"||exercise!=="guide")return;
+ if(autoDemo){autoDemo=false;stop();updateLessonUI();return}
+ if(guidePhase===4||blocked)reset();
+ startAudio();autoDemo=true;demoResumeAt=0;demoContinue(performance.now());updateLessonUI()
+}
+function openShare(){
+ let box=$("shareBox");box.hidden=!box.hidden;if(box.hidden)return;
+ stop();autoDemo=false;
+ try{
+  let url=new URL(window.location.href);url.search="";url.hash="";url.searchParams.set("exercise",exercise);
+  $("homeworkLink").value=url.toString();
+  $("nativeShare").hidden=typeof navigator==="undefined"||typeof navigator.share!=="function";
+  $("shareStatus").textContent=url.protocol==="https:"?"":"Upload to your website first so pupils can open the link."
+ }catch(e){$("homeworkLink").value="";$("shareStatus").textContent="The share link is available on the hosted version."}
+}
+async function copyHomework(){
+ let value=$("homeworkLink").value;if(!value)return;
+ try{if(typeof navigator!=="undefined"&&navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(value);$("shareStatus").textContent="Link copied. Paste it into your pupil's message.";return}}catch(e){}
+ try{$("homeworkLink").select();if(document.execCommand("copy")){$("shareStatus").textContent="Link copied.";return}}catch(e){}
+ $("shareStatus").textContent="Select and copy the link manually."
+}
+async function nativeShare(){
+ if(typeof navigator==="undefined"||!navigator.share)return;
+ try{await navigator.share({title:exerciseLabels[exercise],text:"Try this driving practice exercise.",url:$("homeworkLink").value})}
+ catch(e){if(e.name!=="AbortError")$("shareStatus").textContent="Couldn't open sharing. Copy the link instead."}
+}
+function toggleDrag(){
+ if(role!=="instructor"||exercise==="guide")return;stop();autoDemo=false;dragMode=!dragMode;
+ if(dragMode)setView("top");refreshTeacherTools()
+}
+function rotateCar(delta){
+ if(!dragMode)return;const p={...pose,a:pose.a+delta};
+ if(!collides(p,model)){pose=p;blocked=false;$("teacherHint").textContent="Car rotated."}else $("teacherHint").textContent="Not enough clearance to rotate there."
+}
+function bindLesson(){
+ $("pupilRole").onclick=()=>setRole("pupil");$("instructorRole").onclick=()=>setRole("instructor");
+ $("switchRole").onclick=switchRole;$("homeBtn").onclick=showDashboard;
+ document.querySelectorAll("[data-exercise]").forEach(b=>b.onclick=()=>openExercise(b.dataset.exercise));
+ $("guideAction").onclick=()=>{if(guidePhase===0){guidePhase=1;guideNotice="";setGear(0);updateLessonUI()}else if(guidePhase===4)openExercise("left")};
+ $("hintBtn").onclick=()=>{hintLevel=(hintLevel+1)%3;updateLessonUI()};
+ $("demoBtn").onclick=toggleDemo;$("shareBtn").onclick=openShare;$("copyHomework").onclick=copyHomework;
+ $("nativeShare").onclick=nativeShare;$("closeShare").onclick=()=>{$("shareBox").hidden=true};
+ $("dragCar").onclick=toggleDrag;$("rotateLeft").onclick=()=>rotateCar(-PI/12);$("rotateRight").onclick=()=>rotateCar(PI/12);
+ const top=$("top");let pointer=null,origin=null;
+ top.onpointerdown=e=>{
+  if(!dragMode||!topProjection||pointer!==null)return;
+  const r=top.getBoundingClientRect(),{k,cx,cz,w,h}=topProjection;
+  const wx=(e.clientX-r.left-w/2)/k+cx,wz=-(e.clientY-r.top-h/2)/k+cz;
+  const c=local(pose,0,(model.wb+model.front-model.rear)/2);
+  if(Math.hypot(wx-c.x,wz-c.z)>Math.max(2.8,model.wb))return;
+  e.preventDefault();pointer=e.pointerId;origin={x:e.clientX,y:e.clientY,p:{...pose},k};top.setPointerCapture(pointer)
+ };
+ top.onpointermove=e=>{if(pointer!==e.pointerId||!dragMode||!origin)return;let p={...origin.p,x:origin.p.x+(e.clientX-origin.x)/origin.k,z:origin.p.z-(e.clientY-origin.y)/origin.k};if(!collides(p,model)){pose=p;blocked=false;$("teacherHint").textContent="Drag to a new starting position."}else $("teacherHint").textContent="That position overlaps an obstacle."};
+ top.onpointerup=top.onpointercancel=top.onlostpointercapture=()=>{pointer=null;origin=null}
+}
+
+function frame(time){
+ let dt=Math.min(.04,(time-lastTime)/1000||0);lastTime=time;
+ if(!activeExercise){requestAnimationFrame(frame);return}
+ if(autoDemo&&time>=demoResumeAt&&!moving&&guidePhase<4)demoContinue(time);
+ if(moving&&gear){
+  if(exercise==="guide"&&!guideCanMove()){stop();autoDemo=false}
+  else{
+   if(exercise==="guide"&&guidePhase===3&&Math.abs(steering)<=2)setSteer(0);
+   speed=gear*1.3;let dist=speed*dt,p=nextPose(pose,dist,steering,model),transition=false,finalReached=false;
+   if(exercise==="guide"&&guidePhase===3){
+    const target=(bayStart+bayEnd)/2+(model.wb+model.front-model.rear)/2;
+    if(p.z>=target&&pose.z<=target){p=nextPose(pose,(target-pose.z)/Math.cos(pose.a),0,model);finalReached=true}
+   }
+   if(exercise==="guide"&&(guidePhase===1||guidePhase===2)){
+    let target=guidePhase===1?PI*.75:PI;
+    const k=Math.tan(rad(steering*model.lock/100))/model.wb;
+    if(p.a>=target&&pose.a<=target&&Math.abs(k)>.0001){p=nextPose(pose,(target-pose.a)/k,steering,model);p.a=target;transition=true}
+   }
+   if(!collides(p,model)){
+    pose=p;hasMoved=true;blocked=false;guideNotice="";
+    if(transition){stop();guidePhase++;demoResumeAt=time+1350}
+    if(exercise==="guide"&&guidePhase===3&&finalReached){stop();autoDemo=false;if(checkPark()){guidePhase=4;recordCompletion("guide")}else{blocked=true;guideNotice="The car is not fully inside the bay. Reset or try a correction."}}
+   }else{blocked=true;stop();autoDemo=false}
+  }
+ }else speed=0;
+ let d=clearance();
+ if(view!=="driver")topRender();if(view!=="top")driverRender();wheelRender();
+ $("speed").textContent=Math.round(Math.abs(speed)*2.237)+" mph";
+ sensorUI(d);updateExerciseFeedback(d);updateLessonUI();beep(time,d);hapticAlert(time,d);
+ requestAnimationFrame(frame)
+}
+function bind(){ $("settingsBtn").onclick=()=>{let b=$("settings");if(b.hidden){autoDemo=false;stop()}b.hidden=!b.hidden;$("settingsBtn").setAttribute("aria-expanded",!b.hidden)};document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>setView(b.dataset.view));$("zoomOut").onclick=()=>setZoom(zoom-.25);$("zoomIn").onclick=()=>setZoom(zoom+.25);$("reset").onclick=reset;$("steer").oninput=e=>setSteer(+e.target.value);$("left").onclick=()=>setSteer(steering-20);$("right").onclick=()=>setSteer(steering+20);$("centre").onclick=()=>{setSteer(0);if(motion)motionBase=null};$("drive").onclick=()=>{setGear(1);startAudio()};$("neutral").onclick=()=>setGear(0);$("reverse").onclick=()=>{setGear(-1);startAudio()};$("brake").onpointerdown=()=>{autoDemo=false;stop()};$("brake").onclick=()=>{autoDemo=false;stop()};
+let move=$("move");move.onpointerdown=e=>{e.preventDefault();move.setPointerCapture(e.pointerId);if(gear){autoDemo=false;if(guideCanMove()){startAudio();moving=true;move.classList.add("engaged")}}};move.onpointerup=move.onpointercancel=move.onlostpointercapture=stop;move.onkeydown=e=>{if(e.code==="Space"||e.code==="Enter"){e.preventDefault();if(gear){autoDemo=false;if(guideCanMove()){startAudio();moving=true;move.classList.add("engaged")}}}};move.onkeyup=e=>{if(e.code==="Space"||e.code==="Enter")stop()};window.addEventListener("blur",()=>{autoDemo=false;stop()});document.addEventListener("visibilitychange",()=>{autoDemo=false;stop()});
 $("vehicle").onchange=e=>{model=cars[e.target.value];$("vehicleLabel").textContent=model.label;reset()};$("parked").onchange=e=>{parkedEnabled=e.target.checked;if(collides(pose,model))reset()};$("paths").onchange=e=>{paths=e.target.checked;$("legend").hidden=!paths};$("help").onchange=e=>help=e.target.checked;$("sensors").onclick=e=>{sensors=e.currentTarget.checked;if(sensors)startAudio(true);else soundStatus("Sensors off. You can still use Test sound.")};$("testSound").onclick=()=>startAudio(true);$("vibration").disabled=!vibrationSupported;$("testVibration").disabled=!vibrationSupported;if(!vibrationSupported)$("vibrationStatus").textContent="This browser does not expose vibration. Sound and visual alerts still work.";$("vibration").onclick=e=>{vibration=e.currentTarget.checked;if(vibration)testHaptic();else vibrateDevice(0)};$("testVibration").onclick=testHaptic;$("motion").onclick=toggleMotion;$("calibrate").onclick=()=>{motionBase=null;setSteer(0);$("motionStatus").textContent=motion?"Hold the phone level to recalibrate.":"Enable motion first."};
 let pad=$("wheelPad"),active=null,lastA=0;const angle=e=>{let r=pad.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)};pad.onpointerdown=e=>{if(active!==null)return;active=e.pointerId;lastA=angle(e);pad.setPointerCapture(active)};pad.onpointermove=e=>{if(active!==e.pointerId)return;let a=angle(e),d=a-lastA;while(d>PI)d-=TAU;while(d<-PI)d+=TAU;setSteer(steering+d*180/PI/4.5);lastA=a};pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=()=>active=null;pad.onkeydown=e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();setSteer(steering+(e.key==="ArrowLeft"?-10:10))}};
-document.addEventListener("keydown",e=>{if(/INPUT|SELECT|BUTTON/.test(e.target.tagName)||e.target===pad)return;if(["ArrowLeft","ArrowRight","Space","ArrowUp","ArrowDown"].includes(e.code))e.preventDefault();if(e.code==="ArrowLeft")setSteer(steering-4);if(e.code==="ArrowRight")setSteer(steering+4);if(e.code==="Space"||e.code==="ArrowUp"){if(gear){startAudio();moving=true;move.classList.add("engaged")}}if(e.code==="ArrowDown"||e.key.toLowerCase()==="s")stop();if(e.key.toLowerCase()==="d")setGear(1);if(e.key.toLowerCase()==="r")setGear(-1);if(e.key.toLowerCase()==="c")setSteer(0)});document.addEventListener("keyup",e=>{if(e.code==="Space"||e.code==="ArrowUp")stop()});
+document.addEventListener("keydown",e=>{if(!activeExercise||/INPUT|SELECT|BUTTON/.test(e.target.tagName)||e.target===pad)return;if(["ArrowLeft","ArrowRight","Space","ArrowUp","ArrowDown"].includes(e.code))e.preventDefault();if(e.code==="ArrowLeft")setSteer(steering-4);if(e.code==="ArrowRight")setSteer(steering+4);if(e.code==="Space"||e.code==="ArrowUp"){if(gear){autoDemo=false;if(guideCanMove()){startAudio();moving=true;move.classList.add("engaged")}}}if(e.code==="ArrowDown"||e.key.toLowerCase()==="s")stop();if(e.key.toLowerCase()==="d")setGear(1);if(e.key.toLowerCase()==="r")setGear(-1);if(e.key.toLowerCase()==="c")setSteer(0)});document.addEventListener("keyup",e=>{if(e.code==="Space"||e.code==="ArrowUp")stop()});
 }
 async function toggleMotion(){if(motion){motion=false;$("motion").setAttribute("aria-pressed","false");$("motion").textContent="Enable motion";$("motionStatus").textContent="Motion steering off.";return}try{if(typeof DeviceOrientationEvent==="undefined")throw Error();if(typeof DeviceOrientationEvent.requestPermission==="function"&&await DeviceOrientationEvent.requestPermission()!=="granted")throw Error();motion=true;motionBase=null;motionLast=0;$("motion").textContent="Motion on";$("motion").setAttribute("aria-pressed","true");$("motionStatus").textContent="Move the phone gently to initialise. Hold it level to centre.";setTimeout(()=>{if(motion&&!motionLast)$("motionStatus").textContent="No motion readings yet. Check Safari permission or use touch steering."},2200)}catch(e){$("motionStatus").textContent="Motion not available. Use the virtual wheel or steering slider."}}
-window.addEventListener("deviceorientation",e=>{if(!motion)return;let angle=screen.orientation?.angle??window.orientation??0,land=Math.abs(angle)%180===90;let n=land?e.beta:e.gamma;if(n==null||!Number.isFinite(n))return;if(angle===-90||angle===270||angle===180)n=-n;motionLast=performance.now();if(motionBase===null){motionBase=n;$("motionStatus").textContent="Motion active. Rotate the phone; calibrate any time."}let delta=n-motionBase;while(delta>180)delta-=360;while(delta<-180)delta+=360;setSteer(delta*2.4)});
-bind();reset();setZoom(1.0);setView("top");requestAnimationFrame(frame);
+window.addEventListener("deviceorientation",e=>{if(!motion||!activeExercise||autoDemo)return;let angle=screen.orientation?.angle??window.orientation??0,land=Math.abs(angle)%180===90;let n=land?e.beta:e.gamma;if(n==null||!Number.isFinite(n))return;if(angle===-90||angle===270||angle===180)n=-n;motionLast=performance.now();if(motionBase===null){motionBase=n;$("motionStatus").textContent="Motion active. Rotate the phone; calibrate any time."}let delta=n-motionBase;while(delta>180)delta-=360;while(delta<-180)delta+=360;setSteer(delta*2.4)});
+bind();bindLesson();reset();setZoom(1.0);setView("top");launch();requestAnimationFrame(frame);
 </script>
 </body>
 </html>
